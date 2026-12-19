@@ -1,0 +1,179 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Andaaz Se - turn dadi's cooking video into a recipe a first-timer can follow
+
+Parameters:
+  BedrockModelId:
+    Type: String
+    Description: Vision-capable Bedrock model / inference profile id enabled in this region
+  VisionModelId:
+    Type: String
+    Default: ""
+    Description: Optional cheaper model just for frames (defaults to BedrockModelId)
+  TranscribeLanguages:
+    Type: String
+    Default: "hi-IN,en-IN"
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 512
+    Environment:
+      Variables:
+        BUCKET: !Sub "andaaz-se-${AWS::AccountId}-${AWS::Region}"
+        TABLE: !Ref RecipesTable
+
+Resources:
+  VideosBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "andaaz-se-${AWS::AccountId}-${AWS::Region}"
+      CorsConfiguration:
+        CorsRules:
+          - AllowedMethods: [GET, PUT, HEAD]
+            AllowedOrigins: ["*"]
+            AllowedHeaders: ["*"]
+            MaxAge: 3000
+
+  RecipesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{ AttributeName: id, AttributeType: S }]
+      KeySchema: [{ AttributeName: id, KeyType: HASH }]
+
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: ["*"]
+        AllowMethods: [GET, POST, PUT, OPTIONS]
+        AllowHeaders: ["content-type"]
+
+  # Small zip function: presigned upload URLs, status, results, edits
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: python3.12
+      Handler: app.handler
+      CodeUri: api/
+      Timeout: 29        # HTTP API's own limit is 30s
+      Environment:
+        Variables:
+          BEDROCK_MODEL_ID: !Ref BedrockModelId
+      Policies:
+        - S3CrudPolicy: { BucketName: !Sub "andaaz-se-${AWS::AccountId}-${AWS::Region}" }
+        - DynamoDBCrudPolicy: { TableName: !Ref RecipesTable }
+        - Statement:
+            - Effect: Allow
+              Action: [bedrock:InvokeModel]
+              Resource: "*"
+      Events:
+        Create:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: "/recipes"
+            Method: POST
+        List:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: "/recipes"
+            Method: GET
+        Get:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: "/recipes/{id}"
+            Method: GET
+        Save:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: "/recipes/{id}"
+            Method: PUT
+        Ask:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: "/recipes/{id}/ask"
+            Method: POST
+        Translate:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: "/recipes/{id}/translate"
+            Method: POST
+
+  # Upload lands in S3 -> extract audio with ffmpeg -> start Amazon Transcribe
+  StartFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      PackageType: Image
+      ImageConfig: { Command: ["andaaz.worker.start_handler"] }
+      Timeout: 300
+      MemorySize: 2048
+      EphemeralStorage: { Size: 4096 }
+      Environment:
+        Variables:
+          TRANSCRIBE_LANGUAGES: !Ref TranscribeLanguages
+      Policies:
+        - S3CrudPolicy: { BucketName: !Sub "andaaz-se-${AWS::AccountId}-${AWS::Region}" }
+        - DynamoDBCrudPolicy: { TableName: !Ref RecipesTable }
+        - Statement:
+            - Effect: Allow
+              Action: [transcribe:StartTranscriptionJob]
+              Resource: "*"
+      Events:
+        Upload:
+          Type: S3
+          Properties:
+            Bucket: !Ref VideosBucket
+            Events: s3:ObjectCreated:*
+            Filter: { S3Key: { Rules: [{ Name: prefix, Value: uploads/ }] } }
+    Metadata:
+      Dockerfile: Dockerfile
+      DockerContext: ./backend
+      DockerTag: v1
+
+  # Transcribe finished -> Strands agent (Bedrock) reads transcript + looks at frames -> recipe
+  ProcessFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      PackageType: Image
+      ImageConfig: { Command: ["andaaz.worker.process_handler"] }
+      Timeout: 900
+      MemorySize: 3008
+      EphemeralStorage: { Size: 4096 }
+      Environment:
+        Variables:
+          BEDROCK_MODEL_ID: !Ref BedrockModelId
+          VISION_MODEL_ID: !Ref VisionModelId
+      Policies:
+        - S3CrudPolicy: { BucketName: !Sub "andaaz-se-${AWS::AccountId}-${AWS::Region}" }
+        - DynamoDBCrudPolicy: { TableName: !Ref RecipesTable }
+        - Statement:
+            - Effect: Allow
+              Action: [bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream]
+              Resource: "*"   # cross-region inference profiles touch several regions
+      Events:
+        TranscribeDone:
+          Type: EventBridgeRule
+          Properties:
+            Pattern:
+              source: [aws.transcribe]
+              detail-type: [Transcribe Job State Change]
+              detail:
+                TranscriptionJobStatus: [COMPLETED, FAILED]
+                TranscriptionJobName: [{ prefix: "andaaz-" }]
+    Metadata:
+      Dockerfile: Dockerfile
+      DockerContext: ./backend
+      DockerTag: v1
+
+Outputs:
+  ApiUrl:
+    Value: !Sub "https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com"
+  BucketName:
+    Value: !Ref VideosBucket

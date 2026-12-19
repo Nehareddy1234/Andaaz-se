@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.aws-sam/
+backend/out/
+*.mov
+*.mp4
+.env
+samconfig.toml
+.claude/
+node_modules/

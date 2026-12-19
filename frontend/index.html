@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fbf6ec" />
+  <title>Andaaz Se · dadi's recipes, written down</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🥕%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="config.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./">Andaaz <em>Se</em></a>
+    <span class="tag">Her <span class="hi">अंदाज़</span>, written down for the first-timer.</span>
+  </header>
+
+  <!-- 1. Home: upload + recipe book -->
+  <main id="upload-view" class="view">
+    <section class="hero">
+      <h1>Record dadi cooking.<br />Get a recipe you can actually follow.</h1>
+      <p>She says <span class="hi">"थोड़ा सा"</span> and shows the rest with her hands. Andaaz Se listens to what she says, looks at what she does, and writes it down in cups and spoons, keeping her cues.</p>
+    </section>
+    <form id="upload-form" class="card upload">
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="video/*" required />
+        <span class="drop-title">Choose a cooking video</span>
+        <span class="drop-sub" id="file-name">MP4 or MOV from your phone, up to ~10 minutes</span>
+      </label>
+      <input type="text" id="title" placeholder="What is she making? (e.g. Gajar ka halwa)" maxlength="120" />
+      <button type="submit" id="go">Make the recipe</button>
+      <p class="hint" id="api-hint"></p>
+    </form>
+
+    <section class="book">
+      <h2>The family recipe book</h2>
+      <div class="book-grid" id="book"></div>
+    </section>
+  </main>
+
+  <!-- 2. Working -->
+  <main id="progress-view" class="view hidden">
+    <section class="card progress">
+      <div class="pot" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h2 id="progress-title">Uploading…</h2>
+      <ol class="stages">
+        <li data-stage="uploading">Uploading the video</li>
+        <li data-stage="transcribing">Listening to her words · Amazon Transcribe</li>
+        <li data-stage="cooking">Watching her hands · Strands agent on Bedrock</li>
+        <li data-stage="ready">Recipe ready</li>
+      </ol>
+      <div class="bar"><div id="bar-fill"></div></div>
+      <p class="progress-msg" id="progress-msg"></p>
+      <ul class="feed" id="feed" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <!-- 3. Recipe -->
+  <main id="recipe-view" class="view hidden">
+    <div class="layout">
+      <aside class="player">
+        <div class="video-wrap">
+          <video id="video" controls playsinline preload="metadata"></video>
+          <div id="no-video" class="no-video hidden">Sample recipe: no video attached</div>
+        </div>
+        <div class="now" id="now"></div>
+        <section class="align hidden" id="align">
+          <h3>What she said ↔ what the agent looked at</h3>
+          <div class="tl" id="tl" role="group" aria-label="Video timeline">
+            <span class="tl-label l-said">said</span><span class="tl-label l-steps">steps</span><span class="tl-label l-look">looked</span>
+            <svg class="tl-links" id="tl-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="tl-lane said" id="tl-said"></div>
+            <div class="tl-lane steps" id="tl-steps"></div>
+            <div class="tl-lane look" id="tl-look"></div>
+            <div class="tl-head" id="tl-head"></div>
+          </div>
+          <div class="tl-axis" id="tl-axis"></div>
+          <div class="tl-detail" id="tl-detail" aria-live="polite"></div>
+        </section>
+        <section class="looked">
+          <h3>What the agent checked in the video</h3>
+          <ul id="evidence"></ul>
+        </section>
+      </aside>
+
+      <article class="card recipe">
+        <img id="cover" class="cover hidden" alt="The finished dish" />
+        <p class="eyebrow" id="r-local"></p>
+        <h1 id="r-title"></h1>
+        <p class="desc" id="r-desc"></p>
+        <p class="meta" id="r-meta"></p>
+
+        <div class="toolbar">
+          <button id="cook" class="primary">👩‍🍳 Start cooking</button>
+          <div class="scale" role="group" aria-label="Recipe size">
+            <button data-scale="0.5">½×</button><button data-scale="1" class="on">1×</button><button data-scale="2">2×</button>
+          </div>
+          <div class="scale lang hidden" id="lang" role="group" aria-label="Recipe language">
+            <button data-lang="en" class="on">English</button><button data-lang="hi" class="hi">हिंदी</button>
+          </div>
+          <button id="share" class="secondary">Share on WhatsApp</button>
+          <button id="card-btn" class="secondary">🖼 Recipe card</button>
+          <button id="print" class="secondary">Print</button>
+        </div>
+
+        <div class="legend">
+          <span class="badge said">said</span> she gave the amount
+          <span class="badge seen">seen</span> read from the video
+          <span class="badge estimated">estimated</span> best guess, adjust to taste
+        </div>
+
+        <section class="decoder hidden" id="decoder">
+          <div class="decoder-head">
+            <h2>Dadi's andaaz, decoded</h2>
+            <p class="decoder-stats" id="decoder-stats"></p>
+          </div>
+          <div class="decoder-grid" id="decoder-grid"></div>
+        </section>
+
+        <h2>Ingredients</h2>
+        <ul class="ingredients" id="ingredients"></ul>
+        <p class="edit-hint" id="edit-hint">Tap an amount to correct it.</p>
+
+        <h2>Method</h2>
+        <ol class="steps" id="steps"></ol>
+
+        <div class="done-box hidden" id="done-box"><b>When it's done:</b> <span id="done-text"></span></div>
+
+        <h2 id="tips-h">Dadi's tricks</h2>
+        <ul class="tips" id="tips"></ul>
+
+        <section class="ask hidden" id="ask">
+          <h2>Ask Dadi</h2>
+          <p class="ask-sub">Questions about this recipe, answered from what she said in the video.</p>
+          <div class="chips" id="ask-chips"></div>
+          <div class="chat" id="chat"></div>
+          <form id="ask-form" class="ask-form">
+            <input type="text" id="ask-input" placeholder="e.g. Can I use jaggery instead of sugar?" maxlength="500" autocomplete="off" />
+            <button type="submit">Ask</button>
+          </form>
+        </section>
+
+        <div class="actions">
+          <button id="save" class="secondary hidden">Save my corrections</button>
+          <span id="save-msg"></span>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- 4. Cook mode -->
+  <div id="cookmode" class="cookmode hidden" role="dialog" aria-modal="true" aria-label="Cook mode">
+    <div class="cm-top">
+      <span class="cm-count" id="cm-count"></span>
+      <div class="cm-dots" id="cm-dots"></div>
+      <button class="cm-x" id="cm-close" aria-label="Close cook mode">✕</button>
+    </div>
+    <div class="cm-timers" id="cm-timers"></div>
+    <div class="cm-body">
+      <div class="cm-clip" id="cm-clip-wrap">
+        <video id="cm-video" playsinline></video>
+        <button class="cm-sound" id="cm-sound" aria-label="Toggle dadi's voice">🔇 Dadi's voice off</button>
+      </div>
+      <div class="cm-text">
+        <p class="cm-instruction" id="cm-instruction"></p>
+        <p class="cue" id="cm-cue"></p>
+        <p class="quote" id="cm-quote"></p>
+        <button class="cm-timer-btn hidden" id="cm-timer-btn"></button>
+        <div class="cm-answer hidden" id="cm-answer" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="cm-nav">
+      <button class="secondary" id="cm-prev">◀ Back</button>
+      <button class="secondary" id="cm-read" title="Read this step aloud">🔊 Read</button>
+      <button class="secondary hidden" id="cm-listen" title="Hands-free: say 'next', 'back' or 'repeat'">🎙 Hands-free</button>
+      <button class="secondary hidden" id="cm-ask" title="Ask Dadi a question out loud">🙋 Ask Dadi</button>
+      <button class="primary" id="cm-next">Next ▶</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

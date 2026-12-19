@@ -1,0 +1,452 @@
+{
+ "duration": 112.0,
+ "recipe": {
+  "title": "Dadi's Gajar ka Halwa",
+  "title_local": "गाजर का हलवा",
+  "description": "Slow-cooked carrot halwa the way dadi makes it every winter: carrots roasted in ghee first, then simmered down in full-cream milk until rich and glossy.",
+  "servings": "6-8 bowls",
+  "total_time": "about 1 hr 15 min",
+  "ingredients": [
+   {
+    "name": "red carrots, grated",
+    "name_local": "गाजर",
+    "amount": "1",
+    "unit": "kg",
+    "source": "said",
+    "said_as": "एक किलो गाजर",
+    "note": "Winter Delhi carrots give the best colour"
+   },
+   {
+    "name": "ghee (for roasting)",
+    "name_local": "घी",
+    "amount": "2",
+    "unit": "tbsp",
+    "source": "seen",
+    "said_as": "थोड़ा सा घी, बस इतना",
+    "note": "Estimated from the pour in the video"
+   },
+   {
+    "name": "full-cream milk",
+    "name_local": "दूध",
+    "amount": "1",
+    "unit": "litre",
+    "source": "said",
+    "said_as": "one litre full cream milk",
+    "note": null
+   },
+   {
+    "name": "sugar",
+    "name_local": "चीनी",
+    "amount": "3/4",
+    "unit": "cup",
+    "source": "estimated",
+    "said_as": "अंदाज़ से, एक मुट्ठी और थोड़ी सी",
+    "note": "Start with 1/2 cup, taste, then add more"
+   },
+   {
+    "name": "green cardamom, crushed",
+    "name_local": "इलायची",
+    "amount": "1",
+    "unit": "pinch",
+    "source": "said",
+    "said_as": "एक चुटकी",
+    "note": "About 4-5 pods"
+   },
+   {
+    "name": "cashews and almonds, chopped",
+    "name_local": "काजू बादाम",
+    "amount": "2-3",
+    "unit": "tbsp",
+    "source": "estimated",
+    "said_as": "जितने तुम्हें पसंद हो",
+    "note": "As much as you like"
+   },
+   {
+    "name": "ghee (to finish)",
+    "name_local": "घी",
+    "amount": "1",
+    "unit": "tbsp",
+    "source": "said",
+    "said_as": "एक चम्मच घी",
+    "note": null
+   }
+  ],
+  "steps": [
+   {
+    "number": 1,
+    "instruction": "Wash, peel and grate the carrots.",
+    "start_seconds": 6.5,
+    "end_seconds": 14.0,
+    "visual_cue": null,
+    "dadi_says": "अच्छे से धो के कद्दूकस कर ली है",
+    "frame_seconds": null,
+    "confidence": "high",
+    "estimated": false,
+    "timer_minutes": null
+   },
+   {
+    "number": 2,
+    "instruction": "Heat about 2 tbsp ghee in a heavy kadhai on medium heat.",
+    "start_seconds": 14.0,
+    "end_seconds": 22.0,
+    "visual_cue": "Just enough ghee to coat the base of the kadhai thinly",
+    "dadi_says": "थोड़ा सा घी, बस इतना",
+    "frame_seconds": 16.0,
+    "confidence": "medium",
+    "estimated": true,
+    "timer_minutes": null
+   },
+   {
+    "number": 3,
+    "instruction": "Add the carrots and keep stirring for 8-10 minutes.",
+    "start_seconds": 22.0,
+    "end_seconds": 45.0,
+    "visual_cue": "Carrots turn a deeper orange, shrink a little, and the raw smell is gone",
+    "dadi_says": "जब तक रंग गहरा ना हो जाए",
+    "frame_seconds": 34.0,
+    "confidence": "high",
+    "estimated": false,
+    "timer_minutes": 10
+   },
+   {
+    "number": 4,
+    "instruction": "Pour in the milk and simmer on low heat, stirring every few minutes, for 40-50 minutes.",
+    "start_seconds": 45.0,
+    "end_seconds": 68.0,
+    "visual_cue": "Keep scraping the sides so the milk solids go back in",
+    "dadi_says": "बीच बीच में चलाते रहना",
+    "frame_seconds": null,
+    "confidence": "high",
+    "estimated": false,
+    "timer_minutes": 45
+   },
+   {
+    "number": 5,
+    "instruction": "Keep cooking until almost all the milk has dried up.",
+    "start_seconds": 68.0,
+    "end_seconds": 78.0,
+    "visual_cue": "No liquid pools when you drag the spoon through; the mixture clumps and leaves the sides",
+    "dadi_says": "ऐसे दिखना चाहिए",
+    "frame_seconds": 70.0,
+    "confidence": "medium",
+    "estimated": true,
+    "timer_minutes": null
+   },
+   {
+    "number": 6,
+    "instruction": "Add sugar, starting with 1/2 cup; stir until it melts and dries again, then taste and add up to 1/4 cup more.",
+    "start_seconds": 78.0,
+    "end_seconds": 90.0,
+    "visual_cue": "It turns loose and glossy when the sugar melts, then thickens again",
+    "dadi_says": "अंदाज़ से, स्वाद अनुसार",
+    "frame_seconds": 80.0,
+    "confidence": "low",
+    "estimated": true,
+    "timer_minutes": 5
+   },
+   {
+    "number": 7,
+    "instruction": "Stir in crushed cardamom and the chopped nuts.",
+    "start_seconds": 90.0,
+    "end_seconds": 101.0,
+    "visual_cue": null,
+    "dadi_says": "एक चुटकी",
+    "frame_seconds": null,
+    "confidence": "high",
+    "estimated": false,
+    "timer_minutes": null
+   },
+   {
+    "number": 8,
+    "instruction": "Finish with 1 tbsp ghee and stir for a minute.",
+    "start_seconds": 101.0,
+    "end_seconds": 112.0,
+    "visual_cue": "The halwa turns shiny, with ghee just showing at the edges",
+    "dadi_says": "देखो कैसे चमक आ गई",
+    "frame_seconds": 104.0,
+    "confidence": "high",
+    "estimated": false,
+    "timer_minutes": null
+   }
+  ],
+  "tips": [
+   "Roast the carrots in ghee before the milk goes in: that's where the deep colour and flavour come from.",
+   "Add sugar only after the milk dries. Sugar releases water, so it goes loose again before it thickens.",
+   "Use a heavy kadhai and low heat so the milk doesn't catch at the bottom."
+  ],
+  "done_looks_like": "Deep orange-red, glossy with ghee, thick enough to hold its shape on a spoon, and smelling of cardamom and toasted milk.",
+  "cover_seconds": 108.0
+ },
+ "evidence": [
+  {
+   "seconds": 16.0,
+   "question": "How much ghee is she pouring into the kadhai, in tablespoons?",
+   "answer": "A thin layer covering the base of a medium kadhai, roughly 2 tablespoons.",
+   "frame": null
+  },
+  {
+   "seconds": 34.0,
+   "question": "What colour and texture are the carrots now?",
+   "answer": "Deeper orange-red, slightly shrunk and glistening with ghee; no pale raw shreds visible.",
+   "frame": null
+  },
+  {
+   "seconds": 70.0,
+   "question": "Is there liquid milk left? What does the mixture look like?",
+   "answer": "Almost no visible liquid; the mixture is thick, clumping together and pulling away from the sides.",
+   "frame": null
+  },
+  {
+   "seconds": 80.0,
+   "question": "How much sugar is in her hand, in cups?",
+   "answer": "A heaped fistful plus a smaller pinch, roughly 3/4 cup. Partly hidden by her hand, so uncertain.",
+   "frame": null
+  }
+ ],
+ "transcript": [
+  {
+   "start": 2.0,
+   "end": 5.08,
+   "text": "बेटा आज हम गाजर का हलवा बनाएंगे।",
+   "language": "hi-IN"
+  },
+  {
+   "start": 6.5,
+   "end": 12.28,
+   "text": "ये एक किलो गाजर है, अच्छे से धो के कद्दूकस कर ली है।",
+   "language": "hi-IN"
+  },
+  {
+   "start": 14.0,
+   "end": 17.98,
+   "text": "पहले कढ़ाई में थोड़ा सा घी डालो, बस इतना।",
+   "language": "hi-IN"
+  },
+  {
+   "start": 22.0,
+   "end": 25.08,
+   "text": "अब गाजर डाल दो और चलाते रहो।",
+   "language": "hi-IN"
+  },
+  {
+   "start": 31.0,
+   "end": 37.23,
+   "text": "जब तक गाजर का रंग गहरा ना हो जाए और कच्ची खुशबू चली जाए।",
+   "language": "hi-IN"
+  },
+  {
+   "start": 45.0,
+   "end": 48.53,
+   "text": "Now the milk, one litre full cream milk.",
+   "language": "en-IN"
+  },
+  {
+   "start": 52.0,
+   "end": 57.78,
+   "text": "दूध डालो और धीमी आंच पे पकने दो, बीच बीच में चलाते रहना।",
+   "language": "hi-IN"
+  },
+  {
+   "start": 68.0,
+   "end": 71.98,
+   "text": "जब दूध सूख जाए, ऐसे दिखना चाहिए, फिर चीनी।",
+   "language": "hi-IN"
+  },
+  {
+   "start": 78.0,
+   "end": 82.43,
+   "text": "चीनी अंदाज़ से, एक मुट्ठी और थोड़ी सी, स्वाद अनुसार।",
+   "language": "hi-IN"
+  },
+  {
+   "start": 90.0,
+   "end": 95.33,
+   "text": "इलायची पीस के एक चुटकी, और काजू बादाम जितने तुम्हें पसंद हो।",
+   "language": "hi-IN"
+  },
+  {
+   "start": 101.0,
+   "end": 106.33,
+   "text": "आखिर में एक चम्मच घी ऊपर से, देखो कैसे चमक आ गई।",
+   "language": "hi-IN"
+  }
+ ],
+ "cover": null,
+ "recipe_hi": {
+  "title": "दादी का गाजर का हलवा",
+  "title_local": "गाजर का हलवा",
+  "description": "सर्दियों में दादी जैसा बनाती हैं, वैसा धीमी आँच का गाजर का हलवा: पहले गाजर घी में भूनी जाती है, फिर फुल-क्रीम दूध में तब तक पकती है जब तक हलवा गाढ़ा और चमकदार न हो जाए।",
+  "servings": "6-8 कटोरी",
+  "total_time": "लगभग 1 घंटा 15 मिनट",
+  "ingredients": [
+   {
+    "name": "लाल गाजर, कद्दूकस की हुई",
+    "name_local": "गाजर",
+    "amount": "1",
+    "unit": "किलो",
+    "source": "said",
+    "said_as": "एक किलो गाजर",
+    "note": "सर्दियों की दिल्ली वाली गाजर से सबसे अच्छा रंग आता है"
+   },
+   {
+    "name": "घी (भूनने के लिए)",
+    "name_local": "घी",
+    "amount": "2",
+    "unit": "बड़ा चम्मच",
+    "source": "seen",
+    "said_as": "थोड़ा सा घी, बस इतना",
+    "note": "वीडियो में डालते हुए देखकर अंदाज़ा लगाया"
+   },
+   {
+    "name": "फुल-क्रीम दूध",
+    "name_local": "दूध",
+    "amount": "1",
+    "unit": "लीटर",
+    "source": "said",
+    "said_as": "one litre full cream milk",
+    "note": null
+   },
+   {
+    "name": "चीनी",
+    "name_local": "चीनी",
+    "amount": "3/4",
+    "unit": "कप",
+    "source": "estimated",
+    "said_as": "अंदाज़ से, एक मुट्ठी और थोड़ी सी",
+    "note": "पहले 1/2 कप डालें, चखें, फिर और डालें"
+   },
+   {
+    "name": "हरी इलायची, कुटी हुई",
+    "name_local": "इलायची",
+    "amount": "1",
+    "unit": "चुटकी",
+    "source": "said",
+    "said_as": "एक चुटकी",
+    "note": "लगभग 4-5 इलायची"
+   },
+   {
+    "name": "काजू और बादाम, कटे हुए",
+    "name_local": "काजू बादाम",
+    "amount": "2-3",
+    "unit": "बड़ा चम्मच",
+    "source": "estimated",
+    "said_as": "जितने तुम्हें पसंद हो",
+    "note": "जितना आपको पसंद हो"
+   },
+   {
+    "name": "घी (आख़िर में)",
+    "name_local": "घी",
+    "amount": "1",
+    "unit": "बड़ा चम्मच",
+    "source": "said",
+    "said_as": "एक चम्मच घी",
+    "note": null
+   }
+  ],
+  "steps": [
+   {
+    "number": 1,
+    "instruction": "गाजर धोएँ, छीलें और कद्दूकस कर लें।",
+    "start_seconds": 6.5,
+    "end_seconds": 14.0,
+    "visual_cue": null,
+    "dadi_says": "अच्छे से धो के कद्दूकस कर ली है",
+    "frame_seconds": null,
+    "confidence": "high",
+    "estimated": false,
+    "timer_minutes": null
+   },
+   {
+    "number": 2,
+    "instruction": "भारी कड़ाही में मध्यम आँच पर लगभग 2 बड़े चम्मच घी गरम करें।",
+    "start_seconds": 14.0,
+    "end_seconds": 22.0,
+    "visual_cue": "बस इतना घी कि कड़ाही का तला हल्का-सा ढक जाए",
+    "dadi_says": "थोड़ा सा घी, बस इतना",
+    "frame_seconds": 16.0,
+    "confidence": "medium",
+    "estimated": true,
+    "timer_minutes": null
+   },
+   {
+    "number": 3,
+    "instruction": "गाजर डालें और 8-10 मिनट तक लगातार चलाते रहें।",
+    "start_seconds": 22.0,
+    "end_seconds": 45.0,
+    "visual_cue": "गाजर का रंग गहरा नारंगी हो जाए, थोड़ी सिकुड़ जाए और कच्ची महक चली जाए",
+    "dadi_says": "जब तक रंग गहरा ना हो जाए",
+    "frame_seconds": 34.0,
+    "confidence": "high",
+    "estimated": false,
+    "timer_minutes": 10
+   },
+   {
+    "number": 4,
+    "instruction": "दूध डालें और धीमी आँच पर 40-50 मिनट पकाएँ, हर कुछ मिनट में चलाते रहें।",
+    "start_seconds": 45.0,
+    "end_seconds": 68.0,
+    "visual_cue": "किनारों से खुरचते रहें ताकि दूध की मलाई वापस हलवे में मिलती रहे",
+    "dadi_says": "बीच बीच में चलाते रहना",
+    "frame_seconds": null,
+    "confidence": "high",
+    "estimated": false,
+    "timer_minutes": 45
+   },
+   {
+    "number": 5,
+    "instruction": "तब तक पकाएँ जब तक लगभग सारा दूध सूख न जाए।",
+    "start_seconds": 68.0,
+    "end_seconds": 78.0,
+    "visual_cue": "चम्मच फेरने पर कोई तरल न दिखे; मिश्रण इकट्ठा होकर किनारे छोड़ने लगे",
+    "dadi_says": "ऐसे दिखना चाहिए",
+    "frame_seconds": 70.0,
+    "confidence": "medium",
+    "estimated": true,
+    "timer_minutes": null
+   },
+   {
+    "number": 6,
+    "instruction": "चीनी डालें, पहले 1/2 कप; पिघलकर फिर से सूखने तक चलाएँ, फिर चखें और ज़रूरत हो तो 1/4 कप और डालें।",
+    "start_seconds": 78.0,
+    "end_seconds": 90.0,
+    "visual_cue": "चीनी पिघलने पर हलवा ढीला और चमकदार होगा, फिर दोबारा गाढ़ा हो जाएगा",
+    "dadi_says": "अंदाज़ से, स्वाद अनुसार",
+    "frame_seconds": 80.0,
+    "confidence": "low",
+    "estimated": true,
+    "timer_minutes": 5
+   },
+   {
+    "number": 7,
+    "instruction": "कुटी इलायची और कटे मेवे मिलाएँ।",
+    "start_seconds": 90.0,
+    "end_seconds": 101.0,
+    "visual_cue": null,
+    "dadi_says": "एक चुटकी",
+    "frame_seconds": null,
+    "confidence": "high",
+    "estimated": false,
+    "timer_minutes": null
+   },
+   {
+    "number": 8,
+    "instruction": "आख़िर में 1 बड़ा चम्मच घी डालें और एक मिनट चलाएँ।",
+    "start_seconds": 101.0,
+    "end_seconds": 112.0,
+    "visual_cue": "हलवा चमकने लगे और किनारों पर हल्का घी दिखे",
+    "dadi_says": "देखो कैसे चमक आ गई",
+    "frame_seconds": 104.0,
+    "confidence": "high",
+    "estimated": false,
+    "timer_minutes": null
+   }
+  ],
+  "tips": [
+   "दूध डालने से पहले गाजर को घी में भूनें: गहरा रंग और स्वाद यहीं से आता है।",
+   "चीनी दूध सूखने के बाद ही डालें। चीनी पानी छोड़ती है, इसलिए हलवा पहले ढीला होगा, फिर गाढ़ा।",
+   "भारी कड़ाही और धीमी आँच रखें ताकि दूध तले में न लगे।"
+  ],
+  "done_looks_like": "गहरा नारंगी-लाल, घी से चमकता हुआ, इतना गाढ़ा कि चम्मच पर टिका रहे, और इलायची व भुने दूध की खुशबू आए।",
+  "cover_seconds": 108.0
+ }
+}
