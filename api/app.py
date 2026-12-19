@@ -14,9 +14,14 @@ import time
 import uuid
 
 import boto3
+from botocore.config import Config
 
 BUCKET = os.environ["BUCKET"]
-s3 = boto3.client("s3")
+REGION = os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION") or "ap-south-1"
+# Sign URLs on the regional endpoint: a new bucket answers the global one with a 307 redirect,
+# and browsers won't follow that for a presigned PUT (the upload just fails).
+s3 = boto3.client("s3", region_name=REGION, endpoint_url=f"https://s3.{REGION}.amazonaws.com",
+                  config=Config(signature_version="s3v4", s3={"addressing_style": "virtual"}))
 bedrock = boto3.client("bedrock-runtime")
 MODEL_ID = os.environ.get("BEDROCK_MODEL_ID", "")
 table = boto3.resource("dynamodb").Table(os.environ["TABLE"])
