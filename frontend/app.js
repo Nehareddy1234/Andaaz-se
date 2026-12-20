@@ -162,7 +162,14 @@ async function poll() {
     renderFeed(data.log);
     if (data.status === "failed") {
       $("progress-title").textContent = "Something went wrong";
-      $("progress-msg").replaceChildren(h("span", { class: "error" }, data.error || "Unknown error"));
+      // The AI services (Transcribe, Bedrock) can be switched off on an AWS account (e.g. the Free plan):
+      // say so plainly and point at the finished sample instead of showing a raw AWS error.
+      const blocked = /Subscription|not allowed|being verified|AccessDenied/i.test(data.error || "");
+      $("progress-msg").replaceChildren(
+        h("span", { class: "error" }, blocked
+          ? "Your video uploaded fine, but this AWS account can't run Amazon Transcribe / Bedrock right now, so the agent couldn't start."
+          : (data.error || "Unknown error")),
+        h("br"), h("a", { href: "?demo", class: "demo-link" }, "See the finished sample recipe →"));
       return;
     }
     setStage(data.status, data.progress);

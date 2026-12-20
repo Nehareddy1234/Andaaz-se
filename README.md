@@ -9,6 +9,13 @@ keeps her cues ("carrots turn deeper orange, raw smell gone").
 
 Built for WeMakeDevs **Winter Hacks** (Bharat Builds Tour, AWS).
 
+**Live:** https://main.da9enwtiy0wbo.amplifyapp.com · **Finished recipe:** [/?demo](https://main.da9enwtiy0wbo.amplifyapp.com/?demo)
+· **Write-up and demo script:** [SUBMISSION.md](SUBMISSION.md)
+
+> **Status:** the whole stack is deployed (ap-south-1) and the site is live; uploads reach S3 and start the
+> pipeline. Our AWS account is on the Free plan, which blocks Amazon Transcribe and Bedrock, so live runs stop
+> at transcription. On an account with both enabled, `sam deploy` runs end to end with no code changes.
+
 ## Features
 
 - **Video → recipe:** Transcribe (Hindi + English) + a Strands agent on Bedrock that *looks at the
